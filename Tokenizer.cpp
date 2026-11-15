@@ -12,8 +12,8 @@
 #include <unordered_map>
 
 
-int DICTIONARY_SIZE = 10;
-int SAVE_FREQUENCY = 1;
+int DICTIONARY_SIZE = 32000;
+int SAVE_FREQUENCY = 100;
 
 std::map<int, std::pair<int, int>> master;
 
