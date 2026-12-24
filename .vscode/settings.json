@@ -1,5 +1,5 @@
 {
   "cmake.configureArgs": [
-    "-DCMAKE_TOOLCHAIN_FILE=../vcpkg/scripts/buildsystems/vcpkg.cmake"
+    "-DCMAKE_TOOLCHAIN_FILE=/workspaces/LLM/vcpkg/scripts/buildsystems/vcpkg.cmake"
   ]
 }

@@ -14,7 +14,7 @@
         {
             "label": "CMake: Build and Run",
             "type": "shell",
-            "command": "./build/Debug/tokenizer.exe",
+            "command": "./build/tokenizer",
             "dependsOn": "CMake: Build",
             "group": {
                 "kind": "build",
