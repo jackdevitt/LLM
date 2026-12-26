@@ -409,7 +409,31 @@ void flatten(const std::vector<int>& codedArray, double trainRatio = 0.95) {
 int main(int argc, char* argv[]) {
     if (argc == 2) {
         std::string arg = argv[1];
-        if (arg == "-flatten" || arg == "-f") {
+        if (argc == 2 && std::string(argv[1]) == "-encode") {
+            loadJSON();
+            buildMergeRanks();
+
+            std::ostringstream ss;
+            ss << std::cin.rdbuf();
+            std::vector<int> ids = encode(ss.str());
+
+            for (size_t i = 0; i < ids.size(); ++i) {
+                if (i > 0) std::cout << ' ';
+                std::cout << ids[i];
+            }
+            return 0;
+        } else if (argc == 2 && std::string(argv[1]) == "-decode") {
+            loadJSON();
+
+            std::vector<int> ids;
+            int id;
+            while (std::cin >> id) {
+                ids.push_back(id);
+            }
+
+            std::cout << decode(ids);
+            return 0;
+        } else if (arg == "-flatten" || arg == "-f") {
             loadJSON();
             if (master.size() < DICTIONARY_SIZE) {
                 std::cout << "More training required" << master.size() << "/" << DICTIONARY_SIZE << std::endl;
